@@ -1,101 +1,43 @@
 # Mimo — tienda de ropa de invierno
 
-Base inicial de la web de **Mimo**, construida con Next.js App Router y preparada para desplegar en Vercel.
+Web de presentación de **Mimo**, tienda de ropa de invierno para grandes y peques.
 
-## Enfoque de esta primera etapa
+## Despliegue en Vercel
 
-La recomendación es lanzar primero una **vidriera digital**: una página rápida, adaptable a celulares, que explique qué ofrece Mimo, muestre sus categorías y permita consultas. No conviene sumar todavía carrito, cobros ni inventario automatizado porque faltan definir surtido, stock, talles, entregas y medios de pago.
+Esta versión está preparada como sitio estático. La carpeta **`public/`** contiene el sitio que Vercel debe publicar.
 
-Así evitamos publicar información inventada y no agregamos complejidad operativa antes de validar cómo van a comprar los clientes.
+Configuración esperada del proyecto en Vercel:
+- Framework Preset: **Other**
+- Build Command: **`npm run build`**
+- Output Directory: **`public`**
+- Root Directory: **`./`**
+
+El comando de build deja listo el despliegue estático; el sitio ya está dentro de `public/` y no necesita un servidor Node en producción.
 
 ## Qué incluye
 
-- Página de inicio responsive para celular, tablet y escritorio.
-- Presentación de la propuesta de Mimo.
-- Categorías para grandes, peques, abrigos y tejidos.
-- Sección de contacto con WhatsApp configurable.
-- Metadata básica para buscadores y vistas previas al compartir.
-- Ícono del sitio.
-- Estética provisoria y fácil de modificar.
-- Sin carrito, pagos, inventario ni precios ficticios.
+- Página de inicio adaptable a celular, tablet y escritorio.
+- Presentación de Mimo y categorías para grandes, peques, abrigos y tejidos.
+- Sección de marca y contacto.
+- Metadatos básicos para buscadores y redes.
+- Estética provisoria: el branding final todavía está pendiente.
+
+## Estructura
+
+- `public/index.html`: página principal publicada.
+- `public/styles.css`: estilos responsive.
+- `app/`: versión Next.js anterior conservada como referencia durante el desarrollo.
 
 Las fotografías actuales son referencias externas temporales. Antes de una campaña comercial conviene reemplazarlas por fotografías propias de prendas reales y contar con autorización de uso.
 
-## Tecnología y requisitos
-
-- Next.js 16.5.1
-- React 19.3.1
-- TypeScript
-- Node.js 20.9 o superior
-- npm
-
-## Probar el proyecto en tu computadora
-
-```bash
-npm install
-npm run dev
-```
-
-Abrí http://localhost:3000.
-
-Para comprobar el proyecto antes de publicar:
-
-```bash
-npm run typecheck
-npm run build
-```
-
 ## Activar WhatsApp
 
-El sitio no muestra un número inventado. Para habilitar el contacto:
+En `public/index.html`, buscá la línea `const number = "";` y reemplazá las comillas vacías por el número de WhatsApp en formato internacional, solo dígitos (código de país + código de área + número). Después guardá y subí el cambio a GitHub.
 
-1. En Vercel, entrá al proyecto y abrí **Settings → Environment Variables**.
-2. Agregá la variable `NEXT_PUBLIC_WHATSAPP_NUMBER`.
-3. Cargá el número en formato internacional, solo dígitos: código de país + código de área + número. No uses `+`, espacios ni guiones.
-4. Volvé a desplegar el proyecto.
+## Próxima etapa: branding de Mimo
 
-En desarrollo local podés copiar `.env.example` a `.env.local` y completar allí el número. El ejemplo del archivo es solo una guía de formato, no un número real.
+La identidad visual actual es provisoria. Queda pendiente definir estrategia y posicionamiento, público y surtido, tono de voz, logo y versiones, paleta final, tipografías, fotografía y aplicaciones de marca. Una vez definido, aplicaremos el sistema visual completo a la web.
 
-## Desplegar en Vercel
+## Próxima etapa: operación de la tienda
 
-1. Entrá a Vercel e importá el repositorio `naylallanka-cloud/mimo-web` desde GitHub.
-2. Seleccioná la rama `main` y mantené el directorio raíz `./`.
-3. Vercel detectará Next.js automáticamente. No hace falta crear un `vercel.json` ni definir comandos especiales.
-4. Agregá `NEXT_PUBLIC_WHATSAPP_NUMBER` cuando esté confirmado el número de atención.
-5. Presioná **Deploy**.
-
-Los nuevos commits en la rama conectada pueden generar despliegues automáticos.
-
-## Pendiente: terminar el branding de Mimo
-
-La identidad visual del sitio es **provisoria**. No hay que considerarla la marca definitiva. Esta etapa de branding queda pendiente y debe resolverse antes de cerrar el diseño final:
-
-1. **Estrategia y posicionamiento:** qué diferencia a Mimo, qué necesidad resuelve y qué promesa real puede sostener.
-2. **Público y surtido:** cómo se organiza la oferta para grandes y peques, edades, talles, categorías y rango de precios.
-3. **Identidad verbal:** personalidad, tono de voz, mensajes principales y palabras que representan a Mimo.
-4. **Identidad visual:** logo principal y versiones, paleta final, tipografías, recursos gráficos y reglas de uso.
-5. **Fotografía:** estilo de imágenes, fondos, modelos y presentación de las prendas.
-6. **Aplicaciones:** etiquetas, packaging, redes sociales, cartelería y piezas publicitarias.
-
-Cuando esas decisiones estén tomadas, aplicaremos el sistema visual definitivo a la web de forma consistente.
-
-## Pendiente: operación de la tienda
-
-Antes de convertir la vidriera en un canal de venta completo habrá que confirmar:
-
-- Catálogo real: fotos, nombres, talles, colores, variantes, precios y disponibilidad.
-- WhatsApp y redes oficiales.
-- Horarios y zona de atención.
-- Retiro, envíos, cambios y devoluciones.
-- Medios de pago.
-- Si el volumen de prendas justifica sumar inventario y checkout online.
-
-## Estructura principal
-
-- `app/page.tsx`: portada y secciones de la web.
-- `app/globals.css`: estilos y adaptación responsive.
-- `app/layout.tsx`: idioma y metadatos.
-- `app/icon.svg`: ícono del sitio.
-- `.env.example`: ejemplo de configuración de WhatsApp.
-
-**Criterio de trabajo:** primero una vidriera clara, útil y honesta; después el branding completo; finalmente, con el catálogo y la operación definidos, evaluamos las funciones de e-commerce.
+Antes de sumar funciones de venta habrá que confirmar catálogo real, fotos, talles, colores, precios, disponibilidad, WhatsApp y redes oficiales, horarios, entregas, cambios, devoluciones y medios de pago. Por ahora la web funciona como vidriera digital, sin carrito ni cobros.
