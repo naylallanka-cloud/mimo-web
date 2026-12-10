@@ -4,7 +4,8 @@ const whatsappUrl = whatsappNumber
     whatsappNumber +
     "?text=" +
     encodeURIComponent("Hola, Mimo. Quiero consultar por la colección de invierno.")
-  : "#contacto";
+  : null;
+const contactHref = whatsappUrl ?? "#contacto";
 
 const categories = [
   {
@@ -52,7 +53,12 @@ export default function Home() {
           <a href="#contacto">Contacto</a>
         </nav>
 
-        <a className="header-link" href={whatsappUrl}>
+        <a
+          className="header-link"
+          href={contactHref}
+          target={whatsappNumber ? "_blank" : undefined}
+          rel={whatsappNumber ? "noreferrer" : undefined}
+        >
           Consultar <span aria-hidden="true">↗</span>
         </a>
       </header>
@@ -145,7 +151,7 @@ export default function Home() {
             dando forma a una propuesta cercana, práctica y fácil de elegir.
             Queremos que encuentres prendas para acompañar tus días, sin complicarte.
           </p>
-          <a className="text-link" href="#contacto">Seguinos de cerca <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="#contacto">Hablemos de Mimo <span aria-hidden="true">↗</span></a>
         </div>
         <div className="story-detail" aria-hidden="true">
           <span className="detail-circle" />
@@ -163,7 +169,7 @@ export default function Home() {
           </p>
           <a
             className="button button-light"
-            href={whatsappUrl}
+            href={whatsappUrl ?? "#inicio"}
             target={whatsappNumber ? "_blank" : undefined}
             rel={whatsappNumber ? "noreferrer" : undefined}
           >
